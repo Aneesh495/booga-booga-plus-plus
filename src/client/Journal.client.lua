@@ -7,7 +7,7 @@ journal.DisplayOrder = 10
 journal.Parent = gui
 
 local Remote = game:GetService("ReplicatedStorage"):WaitForChild("TideActions")
-local SoundCue = require(script.Parent.SoundCue)
+local SoundCue = require(script.Parent:WaitForChild("SoundCue"))
 local Input = game:GetService("UserInputService")
 local state, pending
 local contrast, large, calm = false,false,false
@@ -66,7 +66,7 @@ signal.Text = "Tidewatch  •  Journal"
 signal.Parent = journal
 Instance.new("UICorner", signal).CornerRadius = UDim.new(0, 8)
 
-local Display = require(script.Parent.Display)
+local Display = require(script.Parent:WaitForChild("Display"))
 local notice = ""
 local function send(site,action,arg)
     if not state or pending then return end

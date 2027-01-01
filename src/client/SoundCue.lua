@@ -1,6 +1,6 @@
 local SoundCue = {}
 local function load()
-    local id = script.Parent.Journal:GetAttribute("DockSound")
+    local id = script.Parent:WaitForChild("Journal"):GetAttribute("DockSound")
     if type(id) ~= "string" or not id:match("^%d+$") then return nil end
     local sound = Instance.new("Sound")
     sound.SoundId = "rbxassetid://" .. id

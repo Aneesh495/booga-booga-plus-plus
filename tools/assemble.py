@@ -42,6 +42,8 @@ def patch(path, raw):
         return source.encode()
     if path == "StarterPlayer.StarterPlayerScripts.Local_Handler":
         source = change(raw.decode(), "playerGui:SetTopbarTransparency(1)", "")
+        source = change(source, 'starterGui:SetCore("ResetButtonCallback", resetBindable)',
+                        'for _ = 1,30 do if pcall(starterGui.SetCore,starterGui,"ResetButtonCallback",resetBindable) then break end task.wait(.25) end')
         check(source.count("num = tonumber(num)") == 2, "MARKET_INPUTS")
         return source.replace("num = tonumber(num)", "num = tonumber(num) or 0").encode()
     return raw
