@@ -1,0 +1,27 @@
+{
+  "mode": "LocalPlaySolo",
+  "driver": "Studio client command bar",
+  "commit": "396a306d7fcff824f2c39c18ea9eaffe279959b6",
+  "place": "26aeda2122cd335519baadc002daa43e64c4165684fb4df02e635722effa512f",
+  "studio": "0.751.0.7511608",
+  "results": [
+    {
+      "camp": true,
+      "clientDistance": 2970.294677734375,
+      "embark": false,
+      "returnAttempted": true,
+      "returnVerified": false
+    },
+    {
+      "camp": true,
+      "clientDistance": 9.177631378173828,
+      "embark": false,
+      "returnAttempted": true,
+      "returnVerified": false
+    }
+  ],
+  "errors": [
+    "Classic Local_Handler accessed a missing Mojo panel and nil data on keyboard input.",
+    "No BB_ACTION record for either embark. Client distance alone cannot establish server possession or range."
+  ]
+}

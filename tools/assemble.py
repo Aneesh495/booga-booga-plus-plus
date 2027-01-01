@@ -76,6 +76,10 @@ end""")
         source = change(raw.decode(), "playerGui:SetTopbarTransparency(1)", "")
         source = change(source, 'starterGui:SetCore("ResetButtonCallback", resetBindable)',
                         'for _ = 1,30 do if pcall(starterGui.SetCore,starterGui,"ResetButtonCallback",resetBindable) then break end task.wait(.25) end')
+        source = change(source,"CFB.OpenGui(CFB.mainGui.Panels.Card.Mojo)",
+                        "if CFB.mainGui.Panels.Card:FindFirstChild('Mojo') then CFB.OpenGui(CFB.mainGui.Panels.Card.Mojo) end")
+        source = change(source,"local num = input.KeyCode.Value-48",
+                        "if not _G.Data or not _G.Data.userSettings then return end\n\t\tlocal num = input.KeyCode.Value-48")
         check(source.count("num = tonumber(num)") == 2, "MARKET_INPUTS")
         return source.replace("num = tonumber(num)", "num = tonumber(num) or 0").encode()
     return raw

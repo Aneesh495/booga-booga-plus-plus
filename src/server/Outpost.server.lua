@@ -138,6 +138,11 @@ remote.OnServerEvent:Connect(function(player,request)
         publish(player)
     elseif Tx.validate(request) then
         local receipt = apply(player,request)
+        if receipt.code~="OK" then
+            print("BB_REJECT",request.seq,request.site,request.action,receipt.code)
+        elseif receipt.replay then
+            print("BB_DUPLICATE",request.seq,request.site,request.action)
+        end
         publish(player,receipt,request.site)
     else
         publish(player,{code="BAD_REQUEST"})

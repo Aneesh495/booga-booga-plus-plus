@@ -20,13 +20,19 @@ end
 
 function Bridge.fire(player,root)
     local profile = _G.Profiles and _G.Profiles[player]
-    if not profile or not profile.Data.hasSpawned or not profile.Data.dataReady then return false end
+    if not profile or not profile.Data.hasSpawned or not profile.Data.dataReady then
+        print("BB_FIRE_CHECK","PROFILE_PENDING")
+        return false
+    end
+    local closest = math.huge
     for part, info in _G.worldStructures or {} do
         if info.owner == player and info.name == "Campfire" and part.Parent == workspace.Deployables
-            and part.PrimaryPart and (part.PrimaryPart.Position-root.Position).Magnitude <= 14 then
-            return true
+            and part.PrimaryPart then
+            closest = math.min(closest,(part.PrimaryPart.Position-root.Position).Magnitude)
+            if closest<=14 then return true end
         end
     end
+    print("BB_FIRE_CHECK","CAMP_RANGE",math.round(closest))
     return false
 end
 
