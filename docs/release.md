@@ -10,7 +10,7 @@ The expansion is a Rojo overlay for Soybeen’s Classic. The source archive incl
 
 ## Open
 
-Later Studio attempts failed to embark. The direct return action and multiplayer session need verification. Live DataStore and MemoryStore, old player saves, upstream rights, complete parity and production size gates remain open.
+A later Studio probe completed the direct return after a duplicate embark. Earlier failed attempts are retained. The multiplayer session needs verification. Live DataStore and MemoryStore, old player saves, upstream rights, complete parity and production size gates remain open.
 
 ## Files
 

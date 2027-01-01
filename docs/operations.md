@@ -22,6 +22,10 @@ Serializer 4 Classic data is copied into a layout 1 envelope and restored in slo
 
 Measure a fresh server, a second player and a busy market separately. Use Studio’s MicroProfiler for server heartbeat, physics and render times. Record client memory, instance count, platform and settings before and after low detail mode. The Studio session at 40cf16f reported 22,260 edit instances and 20,212 client instances at startup. Those counts are from the entire place. Frame-time and memory comparisons are pending.
 
+## Reproduce the local probe
+
+Build an additional disposable place with `python3 tools/assemble.py ../Classic.rbxl ../Probe.rbxl --probe`. The client probe runs once in Studio Test mode. Check BB_PROBE_RECEIPT and BB_PROBE_RETURN in Output. A new randomly selected spawn can change the walking path. Keep the failure if the probe times out. The normal place excludes the probe.
+
 ## Private play
 
 Studio F5 uses two simulations in one process. For a separate multiplayer trial select Server & Clients with two clients. Check possession near another player’s Campfire, concurrent harvest, repeated trade, disconnect, rejoin and crew transfer. Capture only the project’s output markers. A cloud test needs a separately authorized private universe and a reviewed adapter. The shipped assembler pins local place zero. The private store factory is exercised against mocks.

@@ -2,7 +2,7 @@
 
 A local Roblox Studio expansion for Soybeen’s Booga Booga Classic. A Campfire opens a route to Tidewatch. Make a sail, trade at local ports and help twelve keepers light the last beacon.
 
-**Preview.** The deterministic expedition completes all twelve islands and six caves in Lune. Studio reached Saltglass and Flood Arch on an earlier build. A later test failed to embark. [Test results and limitations](docs/acceptance.md)
+**Preview.** The deterministic expedition completes all twelve islands and six caves in Lune. Studio reached Saltglass and Flood Arch on an earlier build. A separate Studio probe verified direct return to Classic and a duplicate embark. [Test results and limitations](docs/acceptance.md)
 
 ## Local test
 

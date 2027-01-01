@@ -1,0 +1,22 @@
+{
+  "mode": "LocalPlaySolo",
+  "driver": "tests/studio.client.luau",
+  "studio": "0.751.0.7511608",
+  "commit": "9550f5d531851a18aa55e7c803d4aa10bc3031a4",
+  "place": "a5a213b5eb972913a18087179256c42a51130ab452f95a35b9e4efe36ba33186",
+  "events": [
+    "BB_OUTPOST 12 1",
+    "BB_MIGRATION 4 1 1 6",
+    "BB_PROFILE 4 1 Log",
+    "BB_PROBE_SPAWN 1571.800048828125, -3.286475896835327, -1787.79931640625",
+    "BB_PROBE_RANGE 8",
+    "BB_ACTION 1 Classic/fire embark OK Tidewatch false",
+    "BB_PROBE_RECEIPT 1 OK false",
+    "BB_FIRE_CHECK CAMP_RANGE 8952",
+    "BB_DUPLICATE 1 Classic/fire embark",
+    "BB_PROBE_RECEIPT 1 OK true",
+    "BB_ACTION 2 Classic/return return OK Tidewatch false",
+    "BB_PROBE_RECEIPT 2 OK false",
+    "BB_PROBE_RETURN 11 0 Rock"
+  ]
+}

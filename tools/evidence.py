@@ -49,8 +49,18 @@ def check_studio():
                       "Tidewatch" if i<7 else "Saltglass","true" if 10<=i<=16 else "false"],"STUDIO_ACTION")
     require(any(s.startswith("BB_DAYLIGHT ") for s in events),"DAYLIGHT")
     require("BB_REACH dock 76" in events,"FAILED_WALK")
+    probe=json.loads((ROOT/"docs/probe.json").read_text())
+    lines=probe["events"]
+    require(probe["mode"]=="LocalPlaySolo" and "BB_MIGRATION 4 1 1 6" in lines,"PROBE_MODE")
+    require([s for s in lines if s.startswith("BB_ACTION ")]==[
+        "BB_ACTION 1 Classic/fire embark OK Tidewatch false",
+        "BB_ACTION 2 Classic/return return OK Tidewatch false"],"PROBE_CROSSING")
+    require([s for s in lines if s.startswith("BB_PROBE_RECEIPT ")]==[
+        "BB_PROBE_RECEIPT 1 OK false","BB_PROBE_RECEIPT 1 OK true","BB_PROBE_RECEIPT 2 OK false"],"PROBE_REPLAY")
+    require("BB_DUPLICATE 1 Classic/fire embark" in lines and lines[-1]=="BB_PROBE_RETURN 11 0 Rock","PROBE_RETURN")
     return {"historical_commit":trace["commit"],"actions":len(actions),"mode":"LocalPlaySolo",
-            "cave":"Flood Arch","dock_return":"failed"}
+            "cave":"Flood Arch","dock_return":"failed","direct_return":"passed",
+            "return_commit":probe["commit"]}
 
 
 def verify(bundle,source,revision):
