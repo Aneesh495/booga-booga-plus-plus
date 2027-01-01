@@ -16,11 +16,16 @@ for id,cave in Chart.caves do
     end
     go("mouth","enter",nil,"OK")
     assert(Caves.exposure(world.players["1"],1)==5)
+    go("exit","rope","hazard","OK")
+    go("hazard","rope","deep","CLEAR_HAZARD")
     go("deep","mine",nil,"CLEAR_HAZARD")
     go("hazard","clear",cave.method,"NEED "..cave.gear)
     world.players["1"].tools[cave.gear]=true
     go("hazard","clear",cave.method,"OK")
+    go("hazard","rope","deep","OK")
     go("deep","mine",nil,"OK")
+    go("deep","rope","hazard","OK")
+    go("hazard","rope","exit","OK")
     go("deep","mine",nil,"RENEWING")
     go("exit","leave",nil,"OK")
     assert(world.players["1"].bag[cave.vein]==1)

@@ -28,9 +28,9 @@ function Sites.build()
         local cave = Chart.caves[id]
         if cave then
             add(list,id,"mouth",cave.name,5,36,false,{"enter"})
-            add(list,id,"exit","Daylight",0,-24,true,{"leave"})
-            add(list,id,"deep",cave.vein,0,22,true,{"mine"})
-            add(list,id,"hazard",cave.hazard,0,0,true,{"clear"})
+            add(list,id,"exit","Daylight",0,-24,true,{"leave","rope"})
+            add(list,id,"deep",cave.vein,0,22,true,{"mine","rope"})
+            add(list,id,"hazard",cave.hazard,0,0,true,{"clear","rope"})
         end
     end
     return list

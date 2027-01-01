@@ -44,6 +44,7 @@ local Caves = module("Caves")
 handlers.enter = Caves.enter
 handlers.leave = Caves.leave
 handlers.clear = Caves.clear
+handlers.rope = Caves.rope
 
 local Market = module("Market")
 handlers.buy = Market.buy

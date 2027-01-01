@@ -105,6 +105,8 @@ local function apply(player,request)
         Bridge.transition(player,action,anchors[prefix.."dock"])
     elseif action=="enter" or action=="leave" then
         Bridge.transition(player,action,anchors[prefix..(if action=="enter" then "exit" else "mouth")])
+    elseif action=="rope" then
+        Bridge.transition(player,action,anchors[prefix..receipt.detail])
     elseif action=="sail" then
         local route = Sailing.edge(p.island,current.island)
         Bridge.cross(player,anchors[prefix.."dock"],route.seconds,current.vessel,function()

@@ -112,6 +112,12 @@ function View.options(world,id,site,nearby)
     elseif key == "shore" then add("gather",nil,"Collect 2 Timber")
     elseif key == "grove" then add("gather",nil,"Gather "..Harvest.forage(island.biome))
     else add("mine",nil,"Mine "..site.title) end
+    if key=="exit" then add("rope","hazard","Follow rope to the hazard") end
+    if key=="hazard" then
+        add("rope","deep","Cross to the deposit")
+        add("rope","exit","Return to the entrance")
+    end
+    if key=="deep" then add("rope","hazard","Follow rope to the hazard") end
     return choices
 end
 
