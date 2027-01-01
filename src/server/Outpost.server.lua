@@ -14,6 +14,7 @@ local Survival = require(SSS.Survival)
 local Sailing = require(SSS.Sailing)
 local Tx = require(SSS.Transactions)
 
+require(SSS.Catalog).validate()
 local options = Backend.localOptions()
 local data, leases = Backend.open(options,game)
 local db = Storage.open(data,leases,options.shard,game:GetService("HttpService"):GenerateGUID(false),os.time)
