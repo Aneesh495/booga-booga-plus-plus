@@ -9,8 +9,10 @@ from xml.etree import ElementTree as xml
 
 if __package__:
     from .places import Place, check
+    from .rights import review_tree
 else:
     from places import Place, check
+    from rights import review_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVICES = {"Server": "ServerScriptService", "Shared": "ReplicatedStorage",
@@ -98,6 +100,7 @@ def source_tree(overlay):
 
 def assemble(base, overlay):
     place = Place(base)
+    review_tree(overlay)
     check(set(DISABLED) <= set(place.paths.values()), "DISABLE_PATH")
     for cls in ("LocalScript", "Script", "ModuleScript"):
         if cls != "ModuleScript":
@@ -109,7 +112,20 @@ def assemble(base, overlay):
         place.add(*entry)
     result = place.write()
     check(len(result) < 30_000_000, "ASSEMBLED_LIMIT")
-    check(Place(result, pinned=False).paths == place.paths, "ROUND_TRIP")
+    rebuilt=Place(result,pinned=False)
+    check(rebuilt.paths == place.paths,"ROUND_TRIP")
+    for name in ("PhysicsGrid","SmoothGrid","VoxelGridAssetContentMap"):
+        check(rebuilt.prop("Terrain",name)[0].original==place.prop("Terrain",name)[0].original,"TERRAIN_BYTES")
+    changed = set()
+    for cls, rows in place.added.items():
+        files={path:source.encode() for _,_,source,path in rows}
+        def inspect(path,value):
+            if path in files:
+                check(value==files[path],"SCRIPT_BYTES")
+                changed.add(path)
+            return value
+        rebuilt.change(cls,"Source",inspect)
+    check(len(changed)==sum(len(rows) for rows in place.added.values()),"SCRIPT_COUNT")
     return result
 
 
