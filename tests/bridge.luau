@@ -10,4 +10,10 @@ nextWorld,receipt=Expedition.apply(nextWorld,"1",request,{alive=true,present=fal
 assert(receipt.code=="OK")
 local _,dupe=Expedition.apply(nextWorld,"1",request,{})
 assert(dupe.replay)
+local back={site="Classic/return",action="return",seq=3}
+local new,r=Expedition.apply(nextWorld,"1",back,{present=true,alive=true})
+assert(r.code=="OK")
+new.players["1"].cave=true
+back.seq=4
+assert(select(2,Expedition.apply(new,"1",back,{present=true,alive=true})).code=="RETURN_UNAVAILABLE")
 print("Campfire boundary passed")

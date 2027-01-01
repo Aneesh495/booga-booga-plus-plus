@@ -75,6 +75,10 @@ function Expedition.apply(world,id,req,context)
             player.cave = false
             return "OK",player.island
         end
+        if request.action=="return" and request.site=="Classic/return" then
+            if not context.alive or not context.present or player.cave then return "RETURN_UNAVAILABLE" end
+            return "OK","Classic"
+        end
         local site = Expedition.sites[request.site]
         if not site or site.island ~= player.island or site.cave ~= player.cave then
             return "WRONG_ZONE"

@@ -112,6 +112,9 @@ local function render()
     else
         row(state.region.."  •  "..state.weather.."  •  "..state.coins.." coins",50)
         row(state.objective,50)
+        if not state.cave and not state.site then
+            row("Return to Classic",48,function() send("Classic/return","return") end)
+        end
         if state.choices then
             for _,choice in state.choices do
                 row(choice.label,54,function() send(state.site,choice.action,choice.arg) end)
