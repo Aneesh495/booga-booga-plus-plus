@@ -40,6 +40,11 @@ handlers.enter = Caves.enter
 handlers.leave = Caves.leave
 handlers.clear = Caves.clear
 
+local Market = module("Market")
+handlers.buy = Market.buy
+handlers.sell = Market.sell
+handlers.ship = Market.ship
+
 function Expedition.apply(world,id,req,context)
     return Tx.run(world,id,req,function(draft,actor,request)
         local player = draft.players[actor]

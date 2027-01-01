@@ -17,7 +17,7 @@ function Sites.build()
         add(list,id,"bench","Workshop",14,-17,false,{"craft","process"})
         add(list,id,"keeper",island.keeper,1,-4,false,{"talk","deliver"})
         add(list,id,"camp","Campsite",-13,22,false,{"camp","rest"})
-        add(list,id,"market","Trading post",24,-27,false,{"buy","sell"})
+        add(list,id,"market","Trading post",24,-27,false,{"buy","sell","ship"})
         add(list,id,"wild",island.animal,-22,-10,false,{"feed","tame"})
         local cave = Chart.caves[id]
         if cave then
