@@ -26,6 +26,30 @@ def change(source, needle, replacement):
 
 
 def patch(path, raw):
+    if path == "ReplicatedStorage.Modules.Networker":
+        source = raw.decode()
+        source = change(source, "local module = {}", """
+local module = {}
+local guarded = {CraftItem=true,PlaceStructure=true,SubmitTrade=true,AcceptTrade=true,SpawnFirst=true}
+local gate
+if game:GetService("RunService"):IsServer() then
+    gate = require(game:GetService("ServerScriptService").ClassicGuard)
+end""")
+        source = change(source, "Event:FireServer(remote, player, ...)", """
+                if guarded[remote] then
+                    Event:FireServer(remote, game:GetService("HttpService"):GenerateGUID(false), player, ...)
+                else
+                    Event:FireServer(remote, player, ...)
+                end""")
+        source = change(source, "bindings.Event[remote](player, ...)", """
+            local callback = bindings.Event[remote]
+            if not callback then return end
+            if guarded[remote] then
+                gate.dispatch(player, remote, callback, ...)
+            else
+                callback(player, ...)
+            end""")
+        return source.encode()
     if b":PromptProductPurchase(" in raw:
         return b"return"
     if path == "ServerScriptService.Server_Data_Handler":
@@ -34,6 +58,9 @@ def patch(path, raw):
                 "ServerScriptService.Server_Modules.ServerFunctionBank"):
         source = raw.decode()
         source = re.sub(r"(?m)^local (?:PlayerData|CommandData|BanData) = ds:GetDataStore\(.*$", "", source)
+        if path.endswith("ServerFunctionBank"):
+            source = change(source, "local requiredLevel = 0 or itemInfo.craftLevel",
+                            "local requiredLevel = itemInfo.craftLevel or 0")
         if path.endswith("Big Mama"):
             source = STUDIO + change(source, "market.ProcessReceipt = function(receiptInfo)",
                                      "local function localReceipt(receiptInfo)")
