@@ -1,0 +1,13 @@
+local State = require("../src/server/State")
+local Workshop = require("../src/server/Workshop")
+local Keeper = require("../src/server/Keeper")
+local p = State.player()
+p.bag = {Reed=3,Timber=2,Copper=2}
+assert(Keeper.deliver(p)=="TALK_FIRST")
+assert(Keeper.talk(p)=="OK" and Keeper.deliver(p)=="NEED Sail")
+assert(Workshop.make(p,"Sail")=="OK")
+assert(Workshop.make(p,"Sail")=="ALREADY_OWNED" and p.bag.Reed==1)
+assert(Workshop.make(p,"Pick")=="OK" and not p.bag.Copper)
+assert(Keeper.deliver(p)=="OK" and p.coins==4)
+assert(Keeper.deliver(p)=="TALK_FIRST" and p.coins==4)
+print("Keeper and workshop passed")

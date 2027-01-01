@@ -1,0 +1,32 @@
+local Chart = require(if script then game.ReplicatedStorage.Chart else "../shared/Chart")
+local Inventory = require(if script then script.Parent.Inventory else "./Inventory")
+local Keeper = {}
+local tasks = {
+    weave = {tool = "Sail", reward = 4, hint = "Make a Sail at the workshop."},
+}
+
+function Keeper.task(id)
+    return tasks[Chart.islands[id].rite]
+end
+
+function Keeper.talk(player)
+    local id = player.island
+    if player.quests[id] == "done" then return "COMPLETED" end
+    player.quests[id] = "active"
+    return "OK", Chart.islands[id].story
+end
+
+function Keeper.deliver(player)
+    local id = player.island
+    local task = Keeper.task(id)
+    if player.quests[id] ~= "active" then return "TALK_FIRST" end
+    if task.tool and not player.tools[task.tool] then return "NEED " .. task.tool end
+    if task.visit and not player.discoveries[id .. "/" .. task.visit] then return "EXPLORE_FIRST" end
+    local code = Inventory.exchange(player.bag, task.cost or {}, task.gift or {})
+    if code ~= "OK" then return code end
+    player.coins += task.reward
+    player.quests[id] = "done"
+    return "OK", task.hint
+end
+
+return Keeper
