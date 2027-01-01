@@ -30,7 +30,10 @@ function Harvest.take(world, player, site, now)
     else
         return "WRONG_SITE"
     end
-    if player.companion and site.key == "grove" then count += 1 end
+    if player.companion and site.key == "grove" then
+        local animal = world.animals[player.companion]
+        if animal and animal.biome == island.biome then count += 1 end
+    end
     local code = Inventory.exchange(player.bag, {}, {[item]=count})
     if code == "OK" then
         world.depleted[site.id] = now + delay[site.key]

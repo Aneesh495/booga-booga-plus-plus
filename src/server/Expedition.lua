@@ -51,6 +51,10 @@ handlers.join = Crew.join
 handlers.leaveParty = Crew.leave
 handlers.give = Crew.give
 
+local Wildlife = module("Wildlife")
+handlers.feed = Wildlife.feed
+handlers.tame = Wildlife.tame
+
 function Expedition.apply(world,id,req,context)
     return Tx.run(world,id,req,function(draft,actor,request)
         local player = draft.players[actor]
