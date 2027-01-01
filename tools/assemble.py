@@ -7,7 +7,10 @@ import subprocess
 import tempfile
 from xml.etree import ElementTree as xml
 
-from places import Place, check
+if __package__:
+    from .places import Place, check
+else:
+    from places import Place, check
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVICES = {"Server": "ServerScriptService", "Shared": "ReplicatedStorage",
@@ -121,7 +124,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
         overlay = args.overlay or Path(temp, "Expansion.rbxmx")
         if not args.overlay:
-            subprocess.run(["rojo", "build", "-o", str(overlay.resolve())], cwd=ROOT, check=True)
+            subprocess.run([str(ROOT / ".tools/rojo") if (ROOT / ".tools/rojo").exists() else "rojo", "build", "-o", str(overlay.resolve())], cwd=ROOT, check=True)
         result = assemble(args.classic.read_bytes(), overlay)
         stage = Path(temp, "test.rbxl")
         stage.write_bytes(result)
