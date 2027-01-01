@@ -70,6 +70,11 @@ handlers["return"] = function() return "OK", "Classic" end
 function Expedition.apply(world,id,req,context)
     return Tx.run(world,id,req,function(draft,actor,request)
         local player = draft.players[actor]
+        local action = request.action
+        local needsArg = action=="craft" or action=="process" or action=="sail" or action=="clear"
+            or action=="rope" or action=="buy" or action=="sell" or action=="ship"
+            or action=="give" or action=="join"
+        if needsArg ~= (request.arg~=nil) then return "INVALID_ARGUMENT" end
         if request.action == "embark" and request.site == "Classic/fire" then
             if not context.campfire or not context.alive or context.present then return "NO_FIRE" end
             player.cave = false
@@ -84,6 +89,7 @@ function Expedition.apply(world,id,req,context)
             return "WRONG_ZONE"
         end
         if not context.alive or not context.present then return "OFFLINE" end
+        if type(context.now)~="number" or context.now<0 or context.now%1~=0 then return "INVALID_CLOCK" end
         if not context.distance or not (context.distance >= 0 and context.distance <= 14) then
             return "TOO_FAR"
         end

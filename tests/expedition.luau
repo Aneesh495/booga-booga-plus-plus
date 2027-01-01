@@ -10,7 +10,10 @@ local function perform(key, action, arg, expected, distance)
     world=nextWorld
     return req
 end
+perform("keeper","talk","spare","INVALID_ARGUMENT")
 perform("keeper","talk",nil,"OK")
+perform("bench","craft",nil,"INVALID_ARGUMENT")
+perform("dock","sail","Unknown","UNKNOWN_ISLAND")
 perform("shore","gather",nil,"TOO_FAR",15)
 perform("shore","gather",nil,"OK")
 perform("grove","gather",nil,"OK")
