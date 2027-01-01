@@ -4,6 +4,7 @@ local function module(name)
 end
 local Chart = require(if script then game.ReplicatedStorage.Chart else "../shared/Chart")
 local Recipes = require(if script then game.ReplicatedStorage.Recipes else "../shared/Recipes")
+local Navigation = require(if script then game.ReplicatedStorage.Navigation else "../shared/Navigation")
 local Keeper = module("Keeper")
 local Caves = module("Caves")
 local Wildlife = module("Wildlife")
@@ -128,7 +129,7 @@ function View.snapshot(world,id,now)
     local task = Keeper.task(p.island)
     local objective = "Speak to "..island.keeper
     if p.quests[p.island] == "active" then objective = task.hint end
-    if p.quests[p.island] == "done" then objective = "Visit the harbor" end
+    objective = Navigation.nextObjective(p) or objective
     local chart = {}
     for _, name in Chart.order do
         if p.visited[name] or Sailing.edge(p.island,name) and Chart.routes[p.island.."/"..name] then
