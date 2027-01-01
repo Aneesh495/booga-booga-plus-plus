@@ -11,6 +11,7 @@ local Keeper = module("Keeper")
 
 local Expedition = {sites=Sites.build()}
 local handlers = {}
+local Recipes = require(if script then game.ReplicatedStorage.Recipes else "../shared/Recipes")
 local Sailing = module("Sailing")
 
 function handlers.gather(world, player, site, _, now)
@@ -19,9 +20,13 @@ end
 handlers.mine = handlers.gather
 
 function handlers.craft(_, player, _, arg)
+    if Recipes[arg] and not Recipes[arg].tool then return "USE_PROCESS" end
     return Workshop.make(player,arg)
 end
-handlers.process = handlers.craft
+function handlers.process(_, player, _, arg)
+    if not Recipes[arg] or Recipes[arg].tool then return "NOT_PROCESSING" end
+    return Workshop.make(player,arg)
+end
 
 function handlers.talk(_, player)
     return Keeper.talk(player)
