@@ -15,7 +15,7 @@ local Sailing = require(SSS.Sailing)
 local Tx = require(SSS.Transactions)
 
 assert(Run:IsStudio() and game.PlaceId==0,"LOCAL_STUDIO_ONLY")
-local db = Storage.open(Memory.new(),Memory.new(),"private","solo",os.time)
+local db = Storage.open(Memory.new(),Memory.new(),"private",game:GetService("HttpService"):GenerateGUID(false),os.time)
 assert(db:attach()=="OK")
 local anchors = Landscape.build(Expedition.sites)
 local remote = Instance.new("RemoteEvent")

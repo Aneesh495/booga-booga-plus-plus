@@ -3,6 +3,8 @@ local Players = game:GetService("Players")
 local Rep = game:GetService("ReplicatedStorage")
 local Network = require(Rep.Modules.Networker)
 local default = require(script.Parent.Server_Data_Handler.DefaultData)
+local Migration = require(script.Parent.Migration)
+local Catalog = require(Rep.Modules.ItemData)
 local saved = {}
 local profiles = {}
 
@@ -27,7 +29,11 @@ end
 
 local function join(player)
     if profiles[player] then return end
-    local data = saved[player.UserId] or copy(default)
+    local raw = saved[player.UserId] or copy(default)
+    local snapshot = Migration.import(raw,Catalog)
+    local data = Migration.restore(snapshot,Catalog)
+    assert(#data.inventory==#raw.inventory and #data.toolbar==#raw.toolbar,"CLASSIC_ROUNDTRIP")
+    print("BB_MIGRATION",data.serializer,snapshot.layout,#data.inventory,#data.toolbar)
     data.dataReady = false
     data.hasSpawned = false
     data.lastCombat = 0

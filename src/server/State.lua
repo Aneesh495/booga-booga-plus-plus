@@ -32,6 +32,19 @@ function State.loadPlayer(old)
         old = migrated
     end
     assert(old.layout == 2 and Chart.islands[old.island], "UNKNOWN_LAYOUT")
+    assert(type(old.sequence)=="number" and old.sequence>=0 and old.sequence%1==0, "SEQUENCE")
+    assert(type(old.receipts)=="table" and #old.receipts<=24,"RECEIPTS")
+    for i,receipt in old.receipts do
+        assert(receipt.seq==old.sequence-#old.receipts+i and type(receipt.code)=="string","RECEIPT_ORDER")
+    end
+    assert(type(old.tools)=="table" and type(old.visited)=="table" and type(old.quests)=="table", "UNLOCKS")
+    assert(type(old.discoveries)=="table" and type(old.bag)=="table", "DISCOVERIES")
+    for id,visited in old.visited do
+        assert(visited==true and Chart.islands[id],"VISIT_ID")
+    end
+    for id,status in old.quests do
+        assert(old.visited[id] and (status=="active" or status=="done"),"QUEST_ID")
+    end
     assert(old.visited[old.island] == true, "UNVISITED")
     assert(not old.cave or Chart.caves[old.island], "INVALID_CAVE")
     assert(type(old.coins) == "number" and old.coins >= 0 and old.coins % 1 == 0, "WALLET")
