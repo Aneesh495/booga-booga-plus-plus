@@ -26,6 +26,8 @@ def change(source, needle, replacement):
 
 
 def patch(path, raw):
+    if b":PromptProductPurchase(" in raw:
+        return b"return"
     if path == "ServerScriptService.Server_Data_Handler":
         return (STUDIO + "require(script.Parent.LocalProfiles)()").encode()
     if path in ("ServerScriptService.Resource Handler", "ServerScriptService.Big Mama",
@@ -39,7 +41,9 @@ def patch(path, raw):
                             'networker.bind("TeleportToTestServer",function(player) if run:IsStudio() then return end')
         return source.encode()
     if path == "StarterPlayer.StarterPlayerScripts.Local_Handler":
-        return change(raw.decode(), "playerGui:SetTopbarTransparency(1)", "").encode()
+        source = change(raw.decode(), "playerGui:SetTopbarTransparency(1)", "")
+        check(source.count("num = tonumber(num)") == 2, "MARKET_INPUTS")
+        return source.replace("num = tonumber(num)", "num = tonumber(num) or 0").encode()
     return raw
 
 
