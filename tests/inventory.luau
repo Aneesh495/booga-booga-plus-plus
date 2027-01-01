@@ -1,0 +1,10 @@
+local Inventory = require("../src/server/Inventory")
+local bag = {Reed=118,Copper=2}
+assert(Inventory.exchange(bag,{Copper=1},{Wire=2})=="BAG_FULL")
+assert(bag.Copper==2 and not bag.Wire)
+assert(Inventory.exchange(bag,{Reed=1,Wood=1},{Rope=1})=="NEED Wood")
+assert(bag.Reed==118)
+assert(Inventory.exchange(bag,{Copper=2},{Wire=2})=="OK")
+assert(not bag.Copper and bag.Wire==2 and Inventory.weight(bag)==120)
+assert(Inventory.has(bag,{Reed=118,Wire=2}))
+print("Inventory conservation passed")
