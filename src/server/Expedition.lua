@@ -35,6 +35,11 @@ function handlers.sail(_, player, _, arg)
     return Sailing.sail(player,arg)
 end
 
+local Caves = module("Caves")
+handlers.enter = Caves.enter
+handlers.leave = Caves.leave
+handlers.clear = Caves.clear
+
 function Expedition.apply(world,id,req,context)
     return Tx.run(world,id,req,function(draft,actor,request)
         local player = draft.players[actor]

@@ -1,4 +1,7 @@
 local Recipes = {
+    ["Reed float"] = {cost={Reed=1,Kelp=1},tool=true},
+    Shears = {cost={Wire=1,Timber=1},tool=true},
+    Veil = {cost={Spice=1,Fur=1},tool=true},
     Steel = {cost={Iron=2,Ash=1}, output={Steel=2}, requires="Pick"},
     Lens = {cost={Quartz=1,Wire=1}, tool=true},
     Thread = {cost={Silver=1,Flax=1}, output={Thread=2}},

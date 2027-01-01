@@ -73,4 +73,11 @@ Chart.link("Needle","Undertow","Dhow","Thread","Crosswind",8)
 Chart.link("Undertow","Far Lantern","Dhow","Anchor","Last current",11)
 Chart.link("Far Lantern","Tidewatch","Dhow","Beacon","Homeward tide",8)
 
+Chart.cave("Saltglass","Flood Arch","Surge","Reed float","Pearl","dive")
+Chart.cave("Spindle","Root Vault","Thorns","Shears","Amber","cut")
+Chart.cave("Rimewell","Bell Hollow","Thin ice","Brace","Chime","bridge")
+Chart.cave("Kiln","Red Fissure","Fumes","Coat","Obsidian","vent")
+Chart.cave("Suncairn","Mirror Well","Glare","Veil","Quartz","shade")
+Chart.cave("Undertow","Siphon","Updraft","Anchor","Coral","tether")
+
 return Chart
