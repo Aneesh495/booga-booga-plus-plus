@@ -18,6 +18,7 @@ assert(Run:IsStudio() and game.PlaceId==0,"LOCAL_STUDIO_ONLY")
 local db = Storage.open(Memory.new(),Memory.new(),"private",game:GetService("HttpService"):GenerateGUID(false),os.time)
 assert(db:attach()=="OK")
 local anchors = Landscape.build(Expedition.sites)
+local Props = require(SSS.Props).new(anchors)
 local remote = Instance.new("RemoteEvent")
 remote.Name = "TideActions"
 remote.Parent = Rep
@@ -54,6 +55,7 @@ local function publish(player,receipt,selected)
     if not p or player.Parent ~= Players then return end
     local snapshot = View.snapshot(db.world,id,os.time())
     snapshot.active = Bridge.active(player)
+    Props:sync(player,p,snapshot.active)
     snapshot.sailing = Bridge.busy(player)
     local root = character(player)
     local site = selected and Expedition.sites[selected]
@@ -78,6 +80,7 @@ Players.PlayerAdded:Connect(join)
 Players.PlayerRemoving:Connect(function(player)
     last[player] = nil
     Bridge.reset(player)
+    Props:remove(player)
 end)
 for _, player in Players:GetPlayers() do join(player) end
 
@@ -143,6 +146,12 @@ end
 task.spawn(function()
     while task.wait(15) do
         if not db:renew() then warn("BB_LEASE_LOST") end
+    end
+end)
+
+task.spawn(function()
+    while task.wait(.25) do
+        Props:update()
     end
 end)
 
