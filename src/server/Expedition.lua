@@ -1,0 +1,51 @@
+local function module(name)
+    if script then return require(script.Parent[name]) end
+    return require("./" .. name)
+end
+
+local Sites = require(if script then game.ReplicatedStorage.Sites else "../shared/Sites")
+local Tx = module("Transactions")
+local Harvest = module("Harvest")
+local Workshop = module("Workshop")
+local Keeper = module("Keeper")
+
+local Expedition = {sites=Sites.build()}
+local handlers = {}
+
+function handlers.gather(world, player, site, _, now)
+    return Harvest.take(world,player,site,now)
+end
+handlers.mine = handlers.gather
+
+function handlers.craft(_, player, _, arg)
+    return Workshop.make(player,arg)
+end
+handlers.process = handlers.craft
+
+function handlers.talk(_, player)
+    return Keeper.talk(player)
+end
+
+function handlers.deliver(_, player)
+    return Keeper.deliver(player)
+end
+
+function Expedition.apply(world,id,req,context)
+    return Tx.run(world,id,req,function(draft,actor,request)
+        local player = draft.players[actor]
+        local site = Expedition.sites[request.site]
+        if not site or site.island ~= player.island or site.cave ~= player.cave then
+            return "WRONG_ZONE"
+        end
+        if not context.alive or not context.present then return "OFFLINE" end
+        if not context.distance or not (context.distance >= 0 and context.distance <= 14) then
+            return "TOO_FAR"
+        end
+        if not table.find(site.actions,request.action) or not handlers[request.action] then
+            return "WRONG_ACTION"
+        end
+        return handlers[request.action](draft,player,site,request.arg,context.now,actor,context)
+    end)
+end
+
+return Expedition
