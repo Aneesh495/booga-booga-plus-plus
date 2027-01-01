@@ -10,7 +10,7 @@ function Sites.build()
     local list = {}
     for _, id in Chart.order do
         local island = Chart.islands[id]
-        add(list,id,"dock","Harbor",0,-40,false,{"sail","return"})
+        add(list,id,"dock","Harbor",0,-40,false,{"sail","return","party","join","leaveParty","give"})
         add(list,id,"shore","Drift line",-16,-23,false,{"gather"})
         add(list,id,"grove",island.biome .. " forage",-30,9,false,{"gather"})
         add(list,id,"vein",island.ore .. " seam",31,16,false,{"mine"})

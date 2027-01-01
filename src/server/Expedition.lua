@@ -45,6 +45,12 @@ handlers.buy = Market.buy
 handlers.sell = Market.sell
 handlers.ship = Market.ship
 
+local Crew = module("Crew")
+handlers.party = Crew.create
+handlers.join = Crew.join
+handlers.leaveParty = Crew.leave
+handlers.give = Crew.give
+
 function Expedition.apply(world,id,req,context)
     return Tx.run(world,id,req,function(draft,actor,request)
         local player = draft.players[actor]
