@@ -32,4 +32,13 @@ function Chart.cave(island, name, hazard, gear, vein, method)
     Chart.caves[island] = {name = name, hazard = hazard, gear = gear, vein = vein, method = method}
 end
 
+Chart.add("Saltglass", "Reed Coast", 235, 30, "reef", "salt", "Tin",
+    "Pia", "Shellback", "The reef lamps are out. Bring me kelp and copper wire.")
+Chart.add("Spindle", "Reed Coast", 465, -35, "forest", "pitch", "Copper",
+    "Noll", "Pine fox", "A cracked hull needs resin. Seal it before the monsoon.")
+table.insert(Chart.order, "Saltglass")
+table.insert(Chart.order, "Spindle")
+Chart.link("Tidewatch","Saltglass","Skiff","Sail","Reed channel",5)
+Chart.link("Saltglass","Spindle","Skiff","Wire","Glass reef",7)
+
 return Chart

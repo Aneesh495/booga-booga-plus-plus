@@ -2,6 +2,8 @@ local Chart = require(if script then game.ReplicatedStorage.Chart else "../share
 local Inventory = require(if script then script.Parent.Inventory else "./Inventory")
 local Keeper = {}
 local tasks = {
+    salt = {cost={Kelp=2, Wire=1}, reward=5, gift={Salt=2}, hint="Light the reef lamps."},
+    pitch = {cost={Resin=2, Timber=2}, reward=5, gift={Pitch=2}, hint="Seal the hull."},
     weave = {tool = "Sail", reward = 4, hint = "Make a Sail at the workshop."},
 }
 

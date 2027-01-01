@@ -11,6 +11,7 @@ local Keeper = module("Keeper")
 
 local Expedition = {sites=Sites.build()}
 local handlers = {}
+local Sailing = module("Sailing")
 
 function handlers.gather(world, player, site, _, now)
     return Harvest.take(world,player,site,now)
@@ -28,6 +29,10 @@ end
 
 function handlers.deliver(_, player)
     return Keeper.deliver(player)
+end
+
+function handlers.sail(_, player, _, arg)
+    return Sailing.sail(player,arg)
 end
 
 function Expedition.apply(world,id,req,context)
