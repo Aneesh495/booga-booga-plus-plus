@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "studio": "0.751.0.7511608",
+  "classic": "ec5c79c5ea17ec6ab137fe2089f8fd5cbc6c3dddb2f628e33cff69d2193294c5",
+  "baseline": {
+    "mode": "LocalPlaySolo",
+    "spawn": false,
+    "failed": [
+      "Big Mama:9",
+      "Server_Data_Handler:8",
+      "Resource Handler:7",
+      "Moderator Tools:6"
+    ],
+    "reason": "You must publish this place to the web to access DataStore."
+  },
+  "adapter": {
+    "commit": "859f25b4326a1fe0453b08f51022f0008d3b8e7d",
+    "place": "0aa99f63e6f839421b7e8732a00ebaa5bed2ec8fc0c11e504f4a53c5359aa55b",
+    "mode": "LocalPlaySolo",
+    "driver": "Studio client command bar",
+    "events": [
+      [
+        "BB_PROFILE",
+        4,
+        1,
+        "Log"
+      ],
+      [
+        "BB_SPAWN",
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        "BB_FIELD",
+        true,
+        94.7000000000003,
+        "Log",
+        2,
+        "Rock",
+        false,
+        true
+      ],
+      [
+        "BB_REACH",
+        10.916476249694824
+      ],
+      [
+        "BB_CHOP",
+        1,
+        5
+      ],
+      [
+        "BB_CHOP",
+        2,
+        5
+      ],
+      [
+        "BB_CHOP",
+        3,
+        5
+      ],
+      [
+        "BB_CHOP",
+        4,
+        5
+      ],
+      [
+        "BB_CHOP",
+        5,
+        5
+      ],
+      [
+        "BB_CHOP",
+        6,
+        5
+      ],
+      [
+        "BB_LOGS",
+        2,
+        0
+      ],
+      [
+        "BB_REACH",
+        6.075186252593994
+      ],
+      [
+        "BB_CHOP",
+        1,
+        4
+      ],
+      [
+        "BB_CHOP",
+        2,
+        3
+      ],
+      [
+        "BB_CHOP",
+        3,
+        2
+      ],
+      [
+        "BB_CHOP",
+        4,
+        1
+      ],
+      [
+        "BB_CHOP",
+        5,
+        1
+      ],
+      [
+        "BB_LOGS",
+        2,
+        1
+      ],
+      [
+        "BB_COLLECT",
+        true
+      ],
+      [
+        "BB_CAMP_SITE",
+        1203.463134765625,
+        -6.371227264404297,
+        -1116.4403076171875
+      ],
+      [
+        "BB_CAMP",
+        true,
+        1,
+        1
+      ]
+    ]
+  }
+}
