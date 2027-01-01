@@ -64,9 +64,16 @@ local Survival = module("Survival")
 handlers.camp = Survival.camp
 handlers.rest = Survival.rest
 
+handlers["return"] = function() return "OK", "Classic" end
+
 function Expedition.apply(world,id,req,context)
     return Tx.run(world,id,req,function(draft,actor,request)
         local player = draft.players[actor]
+        if request.action == "embark" and request.site == "Classic/fire" then
+            if not context.campfire or not context.alive or context.present then return "NO_FIRE" end
+            player.cave = false
+            return "OK",player.island
+        end
         local site = Expedition.sites[request.site]
         if not site or site.island ~= player.island or site.cave ~= player.cave then
             return "WRONG_ZONE"

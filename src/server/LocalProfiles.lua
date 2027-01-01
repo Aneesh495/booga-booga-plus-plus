@@ -32,6 +32,7 @@ local function join(player)
     data.hasSpawned = false
     data.lastCombat = 0
     profiles[player] = {Data = data}
+    player:SetAttribute("TideReady",true)
     local ready = Instance.new("BindableEvent")
     ready.Name = "DataReady"
     ready.Parent = player
