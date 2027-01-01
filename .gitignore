@@ -1,0 +1,9 @@
+.tools/
+build/
+__pycache__/
+*.rbxl*
+*.rbxm*
+*.zip
+.env*
+.venv/
+.DS_Store

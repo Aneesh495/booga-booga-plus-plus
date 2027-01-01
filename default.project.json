@@ -1,0 +1,15 @@
+{
+  "name": "BoogaExpansion",
+  "tree": {
+    "$className": "Folder",
+    "Server": {
+      "$path": "src/server"
+    },
+    "Shared": {
+      "$path": "src/shared"
+    },
+    "Client": {
+      "$path": "src/client"
+    }
+  }
+}
