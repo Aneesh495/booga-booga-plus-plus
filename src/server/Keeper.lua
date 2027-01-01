@@ -8,6 +8,11 @@ local tasks = {
     brace = {tool="Brace", reward=6, gift={Chain=1}, hint="Fit a bronze brace."},
     well = {visit="deep", cost={Chime=1}, gift={Bell=1}, reward=7, hint="Recover the chime."},
     salve = {cost={Salve=1}, gift={Tonic=2}, reward=7, hint="Treat the fever."},
+    forge = {cost={Steel=1}, gift={Steel=2}, reward=8, hint="Smelt iron with ash."},
+    lens = {tool="Lens", reward=8, hint="Fit a quartz lens."},
+    spire = {cost={Thread=1}, gift={Thread=2}, reward=9, hint="Spin silver and flax."},
+    anchor = {tool="Anchor", reward=9, hint="Join steel and chain."},
+    light = {tool="Lens", cost={Bell=1,Ingot=1}, gift={Beacon=1}, reward=15, hint="Light the beacon."},
     weave = {tool = "Sail", reward = 4, hint = "Make a Sail at the workshop."},
 }
 
@@ -28,6 +33,11 @@ function Keeper.deliver(player)
     if player.quests[id] ~= "active" then return "TALK_FIRST" end
     if task.tool and not player.tools[task.tool] then return "NEED " .. task.tool end
     if task.visit and not player.discoveries[id .. "/" .. task.visit] then return "EXPLORE_FIRST" end
+    if task == tasks.light then
+        for _, prior in Chart.order do
+            if prior ~= id and player.quests[prior] ~= "done" then return "MISSING_KEEPER" end
+        end
+    end
     local code = Inventory.exchange(player.bag, task.cost or {}, task.gift or {})
     if code ~= "OK" then return code end
     player.coins += task.reward

@@ -55,4 +55,22 @@ Chart.link("Coldstep","Shalehook","Cutter","Coat","Whitewater",9)
 Chart.link("Shalehook","Rimewell","Cutter","Brace","Scree drop",7)
 Chart.link("Rimewell","Gloomfen","Cutter","Bell","Fog bank",9)
 
+Chart.add("Kiln","Ash Sea",285,560,"volcanic","forge","Iron",
+    "Bren","Cinder boar","The forge needs clean iron. Wash the ash out before firing it.")
+Chart.add("Suncairn","Ash Sea",50,495,"desert","lens","Copper",
+    "Sol","Sand skink","The sun compass broke. Grind a quartz lens to find the path home.")
+Chart.add("Needle","Ash Sea",-175,385,"highland","spire","Silver",
+    "Ari","Kite","The kite line has torn. We need silver thread for the new line.")
+Chart.add("Undertow","Outer Sea",-215,125,"reef","anchor","Tin",
+    "Nia","Tide crab","The tide gate slips every evening. Bring a new anchor.")
+Chart.add("Far Lantern","Outer Sea",-205,-125,"volcanic","light","Gold",
+    "Ren","Ember tern","Bring a lens, a bell and a sun ingot to light the last beacon.")
+for _, id in {"Kiln","Suncairn","Needle","Undertow","Far Lantern"} do table.insert(Chart.order,id) end
+Chart.link("Gloomfen","Kiln","Cutter","Tonic","Blackwater",8)
+Chart.link("Kiln","Suncairn","Cutter","Steel","Caldera mouth",9)
+Chart.link("Suncairn","Needle","Dhow","Lens","Sun path",10)
+Chart.link("Needle","Undertow","Dhow","Thread","Crosswind",8)
+Chart.link("Undertow","Far Lantern","Dhow","Anchor","Last current",11)
+Chart.link("Far Lantern","Tidewatch","Dhow","Beacon","Homeward tide",8)
+
 return Chart
