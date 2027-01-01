@@ -6,6 +6,12 @@ local function add(list, island, key, title, x, z, cave, actions)
     list[id] = {id=id, island=island, key=key, title=title, x=x, z=z, cave=cave, actions=actions}
 end
 
+function Sites.position(site)
+    local island = Chart.islands[site.island]
+    local height = if site.cave then -100 else 8
+    return 6000 + island.x + site.x, height, 6000 + island.z + site.z
+end
+
 function Sites.build()
     local list = {}
     for _, id in Chart.order do
