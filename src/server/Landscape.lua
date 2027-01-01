@@ -2,6 +2,7 @@ local Rep = game:GetService("ReplicatedStorage")
 local Chart = require(Rep.Chart)
 local Sites = require(Rep.Sites)
 local Landscape = {}
+local Models = require(script.Parent.Models)
 local palette = {
     marsh={99,142,94}, reef={223,195,145}, forest={64,112,76}, highland={141,158,125},
     tundra={212,234,241}, volcanic={97,83,86}, desert={234,171,94}, mangrove={80,128,112},
@@ -114,7 +115,11 @@ function Landscape.build(sites)
         shore(folder,island)
         if Chart.caves[id] then tunnel(folder,island) end
     end
-    for key, site in sites do anchors[key] = mark(folders[site.island],site) end
+    for key, site in sites do
+        local marker = mark(folders[site.island],site)
+        anchors[key] = marker
+        Models.decorate(marker,site,Chart.islands[site.island],Chart.caves[site.island])
+    end
     return anchors
 end
 
