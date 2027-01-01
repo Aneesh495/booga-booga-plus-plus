@@ -59,7 +59,7 @@ def verify(bundle,source,revision):
     require(bundle["sha256"]==digest(canonical(bundle["trace"])),"HASH")
     require(bundle["summary"]==replay(bundle["trace"]),"SUMMARY")
     require(bundle["studio"]==check_studio(),"STUDIO_RECORD")
-    require(bundle["tests"]==sorted(p.name for p in (ROOT/"tests").glob("*.luau")),"TEST_LIST")
+    require(bundle["tests"]==sorted(p.name for p in (ROOT/"tests").glob("*.luau") if not p.name.endswith(".client.luau")),"TEST_LIST")
 
 
 def controls(bundle):
@@ -100,7 +100,7 @@ def capture(path):
     trace=json.loads(raw.read_text())
     result={"schema":1,"revision":rev,"source":hashes(),"trace":trace,
             "sha256":digest(canonical(trace)),"summary":replay(trace),"studio":check_studio(),
-            "tests":sorted(p.name for p in (ROOT/"tests").glob("*.luau"))}
+            "tests":sorted(p.name for p in (ROOT/"tests").glob("*.luau") if not p.name.endswith(".client.luau"))}
     verify(result,hashes(),rev)
     result["controls"]=controls(result)
     (path/"acceptance.json").write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")

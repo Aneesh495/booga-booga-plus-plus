@@ -102,7 +102,7 @@ def source_tree(overlay):
     check(seen == set(SERVICES), "SERVICES")
 
 
-def assemble(base, overlay):
+def assemble(base, overlay, probe=False):
     place = Place(base)
     review_tree(overlay)
     check(set(DISABLED) <= set(place.paths.values()), "DISABLE_PATH")
@@ -114,6 +114,8 @@ def assemble(base, overlay):
     place.change("Sound", "SoundId", lambda path, value: b"")
     for entry in source_tree(overlay):
         place.add(*entry)
+    if probe:
+        place.add(SERVICES["Client"],"LocalScript","TideProbe",(ROOT/"tests/studio.client.luau").read_text())
     result = place.write()
     check(len(result) < 30_000_000, "ASSEMBLED_LIMIT")
     rebuilt=Place(result,pinned=False)
@@ -138,6 +140,7 @@ def main():
     parser.add_argument("classic", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--overlay", type=Path)
+    parser.add_argument("--probe",action="store_true")
     args = parser.parse_args()
     check(args.output.suffix == ".rbxl" and not args.output.exists(), "NEW_LOCAL_RBXL_REQUIRED")
     check(args.classic.stat().st_size == 3300871, "BASELINE_SIZE")
@@ -145,7 +148,7 @@ def main():
         overlay = args.overlay or Path(temp, "Expansion.rbxmx")
         if not args.overlay:
             subprocess.run([str(ROOT / ".tools/rojo") if (ROOT / ".tools/rojo").exists() else "rojo", "build", "-o", str(overlay.resolve())], cwd=ROOT, check=True)
-        result = assemble(args.classic.read_bytes(), overlay)
+        result = assemble(args.classic.read_bytes(), overlay, args.probe)
         stage = Path(temp, "test.rbxl")
         stage.write_bytes(result)
         stage.replace(args.output)

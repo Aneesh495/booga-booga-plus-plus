@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def tests():
-    cases=sorted((ROOT/"tests").glob("*.luau"))
+    cases=sorted(p for p in (ROOT/"tests").glob("*.luau") if not p.name.endswith(".client.luau"))
     if not cases:
         raise ValueError("TESTS_MISSING")
     for case in cases:
