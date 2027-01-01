@@ -1,6 +1,5 @@
 local State = require(if script then script.Parent.State else "./State")
 local Tx = require(if script then script.Parent.Transactions else "./Transactions")
-local Chart = require(if script then game.ReplicatedStorage.Chart else "../shared/Chart")
 local Storage = {}
 Storage.__index = Storage
 
@@ -30,11 +29,7 @@ end
 function Storage:attach()
     if not self:renew() then return "LEASE_BUSY" end
     local ok, record = pcall(self.store.UpdateAsync,self.store,self.shard,function(current)
-        local world = current or State.world()
-        assert(world.version==Chart.version and world.seed==Chart.seed,"WORLD_VERSION")
-        for id, profile in world.players do
-            world.players[id] = State.loadPlayer(profile)
-        end
+        local world = State.validate(current or State.world())
         if world.owner ~= self.token then
             world.epoch += 1
             world.owner = self.token

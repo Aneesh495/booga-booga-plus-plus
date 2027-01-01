@@ -11,4 +11,13 @@ assert(migrated.layout==2 and migrated.bag.Reed==2 and v1.layout==1)
 migrated.bag.Reed = 121
 assert(not pcall(State.loadPlayer,migrated))
 assert(not pcall(State.loadPlayer,{layout=9}))
+assert(State.validate(world)==world)
+world.players["101"].party="2"
+assert(not pcall(State.validate,world))
+world.players["101"].party=false
+world.stock.Tidewatch={Reed=-3}
+assert(not pcall(State.validate,world))
+world.stock={}
+for i=1,15 do State.join(world,tostring(i)) end
+assert(not pcall(State.join,world,"next"))
 print("Profile identity and upgrades passed")

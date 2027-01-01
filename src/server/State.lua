@@ -58,11 +58,53 @@ function State.loadPlayer(old)
     return old
 end
 
+function State.validate(world)
+    assert(world.seed==Chart.seed and world.version==Chart.version,"WORLD_VERSION")
+    assert(type(world.revision)=="number" and world.revision>=0 and world.revision%1==0,"REVISION")
+    assert(type(world.epoch)=="number" and world.epoch>=0 and world.epoch%1==0,"EPOCH")
+    local count=0
+    for id,profile in world.players do
+        assert(type(id)=="string" and #id>0 and #id<=32,"IDENTITY")
+        count+=1
+        assert(count<=16,"SHARD_CAPACITY")
+        local p = State.loadPlayer(profile)
+        if p.party then
+            assert(world.parties[p.party] and world.parties[p.party].members[id],"CREW_LINK")
+        end
+        if p.companion then
+            assert(world.animals[p.companion] and world.animals[p.companion].owner==id,"ANIMAL_LINK")
+        end
+        if p.camp then assert(p.camp==p.island.."/camp" or p.visited[p.camp:match("^(.*)/camp$")],"CAMP_LINK") end
+        world.players[id]=p
+    end
+    for key,crew in world.parties do
+        assert(crew.members[crew.leader] and world.players[crew.leader],"LEADER")
+        local size=0
+        for id in crew.members do
+            size+=1
+            assert(size<=4 and world.players[id] and world.players[id].party==key,"MEMBER")
+        end
+    end
+    for _,animal in world.animals do
+        if animal.owner then assert(world.players[animal.owner],"OWNER") end
+    end
+    for id,stock in world.stock do
+        assert(Chart.islands[id],"PORT_ID")
+        for _,units in stock do
+            assert(type(units)=="number" and units>=0 and units<=12 and units%1==0,"STOCK")
+        end
+    end
+    return world
+end
+
 function State.join(world, id)
     assert(type(id) == "string" and #id <= 32 and #id > 0, "IDENTITY")
     if world.players[id] then
         return State.loadPlayer(world.players[id]), false
     end
+    local count=0
+    for _ in world.players do count+=1 end
+    assert(count<16,"SHARD_CAPACITY")
     local entry = State.player()
     world.players[id] = entry
     return entry, true
