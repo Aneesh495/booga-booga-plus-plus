@@ -41,4 +41,18 @@ table.insert(Chart.order, "Spindle")
 Chart.link("Tidewatch","Saltglass","Skiff","Sail","Reed channel",5)
 Chart.link("Saltglass","Spindle","Skiff","Wire","Glass reef",7)
 
+Chart.add("Coldstep","North Run",710,65,"tundra","warmth","Tin",
+    "Mara","Snow goat","Wind has stripped the wool from our tents. Bring a lined coat.")
+Chart.add("Shalehook","North Run",885,250,"highland","brace","Iron",
+    "Tor","Cliff ram","The tram has lost its braces. Cast bronze and bring flax.")
+Chart.add("Rimewell","North Run",750,470,"tundra","well","Silver",
+    "Edda","Ice fox","The ice well has gone quiet. Find the bell under the frozen lip.")
+Chart.add("Gloomfen","North Run",500,445,"mangrove","salve","Iron",
+    "Jory","Mud newt","Bark will draw the poison out. Boil it with resin and bring me a salve.")
+for _, id in {"Coldstep","Shalehook","Rimewell","Gloomfen"} do table.insert(Chart.order,id) end
+Chart.link("Spindle","Coldstep","Skiff","Pitch","Broken shoals",8)
+Chart.link("Coldstep","Shalehook","Cutter","Coat","Whitewater",9)
+Chart.link("Shalehook","Rimewell","Cutter","Brace","Scree drop",7)
+Chart.link("Rimewell","Gloomfen","Cutter","Bell","Fog bank",9)
+
 return Chart

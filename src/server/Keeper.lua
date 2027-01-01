@@ -4,6 +4,10 @@ local Keeper = {}
 local tasks = {
     salt = {cost={Kelp=2, Wire=1}, reward=5, gift={Salt=2}, hint="Light the reef lamps."},
     pitch = {cost={Resin=2, Timber=2}, reward=5, gift={Pitch=2}, hint="Seal the hull."},
+    warmth = {tool="Coat", reward=6, hint="Line a coat with fur and reed."},
+    brace = {tool="Brace", reward=6, gift={Chain=1}, hint="Fit a bronze brace."},
+    well = {visit="deep", cost={Chime=1}, gift={Bell=1}, reward=7, hint="Recover the chime."},
+    salve = {cost={Salve=1}, gift={Tonic=2}, reward=7, hint="Treat the fever."},
     weave = {tool = "Sail", reward = 4, hint = "Make a Sail at the workshop."},
 }
 
