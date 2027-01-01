@@ -21,4 +21,13 @@ assert(Market.arrive(world,14)==0)
 assert(Market.arrive(world,15)==1 and Market.arrive(world,20)==0)
 assert(Market.quote(world,"Saltglass","Copper").units==2)
 assert(Market.quote(world,"Tidewatch","Copper").units==3)
+world.stock.Saltglass.Copper=11
+assert(run(4,"ship","Copper/Saltglass").code=="PORT_FULL")
+assert(Market.quote(world,"Tidewatch","Copper").units==3)
+world.stock.Saltglass.Copper=9
+assert(run(5,"ship","Copper/Saltglass").code=="OK")
+world.stock.Saltglass.Copper=11
+assert(Market.arrive(world,20)==0 and world.shipments["2"])
+world.stock.Saltglass.Copper=10
+assert(Market.arrive(world,21)==1 and world.stock.Saltglass.Copper==12)
 print("Market conservation and freight passed")

@@ -60,6 +60,14 @@ function Market.ship(world,player,site,arg,now,actor)
     local quote = Market.quote(world,site.island,item)
     if not quote or quote.units < 2 then return "NOT_ENOUGH_STOCK" end
     if player.coins < 1 then return "NEED_COINS" end
+    local backlog = 0
+    local reserved = 0
+    for _, job in world.shipments do
+        backlog += 1
+        if job.to == dest and job.item == item then reserved += 2 end
+    end
+    if backlog >= 48 then return "FREIGHT_LIMIT" end
+    if Market.quote(world,dest,item).units + reserved > 10 then return "PORT_FULL" end
     local route = Sailing.edge(site.island,dest)
     local key = tostring(world.nextCargo)
     world.nextCargo += 1
@@ -71,8 +79,18 @@ end
 
 function Market.arrive(world,now)
     local delivered = 0
+    local ordered = {}
     for key,job in world.shipments do
-        if job.arrive <= now then
+        if job.arrive <= now then table.insert(ordered,key) end
+    end
+    table.sort(ordered,function(a,b)
+        local left, right = world.shipments[a], world.shipments[b]
+        if left.arrive==right.arrive then return tonumber(a)<tonumber(b) end
+        return left.arrive<right.arrive
+    end)
+    for _,key in ordered do
+        local job=world.shipments[key]
+        if job then
             local quote = Market.quote(world,job.to,job.item)
             if quote.units <= 10 then
                 set(world,job.to,job.item,quote.units+2)
