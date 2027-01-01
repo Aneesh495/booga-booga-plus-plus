@@ -1,0 +1,12 @@
+digraph "Local assembly" {
+  graph [rankdir=LR, bgcolor="#f6f3e9", pad=0.22, nodesep=0.35, ranksep=0.34, fontname="Helvetica", label="Local assembly", labelloc=t, fontsize=20, fontcolor="#1b4649"]
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, margin="0.15,0.12", color="#2a6260", fillcolor="#dceceb", fontcolor="#163c3f"]
+  edge [color="#a16a31", penwidth=1.6, arrowsize=0.75]
+  n0 [label="Classic hash"]
+  n1 [label="Read chunk table"]
+  n2 [label="Edit script properties"]
+  n3 [label="Append Rojo scripts"]
+  n4 [label="Re-read terrain"]
+  n5 [label="Local place", fillcolor="#f1d586"]
+  n0 -> n1 -> n2 -> n3 -> n4 -> n5
+}
