@@ -16,3 +16,7 @@ The first two paragraphs record observations. The scenarios above are test targe
 ## Rights
 
 Soybeen made Classic uncopylocked and flagged restricted art and audio. The original name identifies the dependency. Permission for a public Roblox derivative, branding and redistribution of upstream scripts, meshes, textures, terrain and sound is unresolved. The [Roblox copying guidance](https://en.help.roblox.com/hc/en-us/articles/203313900-How-to-Copy-an-Experience) covers the separate publication decision. The local assembler clears original sound IDs, disables HTTP and excludes the legacy chat, moderation, mail and shutdown scripts. Keep the local place private.
+
+## Rechecking local assembly
+
+Run `python3 tools/local_audit.py ../Classic.rbxl build/release/BoogaExpansion.rbxmx ../Tidewatch.rbxl` on an untouched output. The audit reconstructs the exact bytes from the pinned original and overlay. It checks original object paths, all new scripts, HTTP off, three unchanged terrain chunks and cleared sound references. This baseline contains 487 Sound objects and 485 nonempty sound IDs. The original edits made by Studio change the hash. Keep an unmodified local input for future builds.
