@@ -56,6 +56,10 @@ local function publish(player,receipt,selected)
     if not p or player.Parent ~= Players then return end
     local snapshot = View.snapshot(db.world,id,os.time())
     snapshot.active = Bridge.active(player)
+    local profile = _G.Profiles and _G.Profiles[player]
+    if profile and profile.Data.dataReady then
+        snapshot.classic = require(SSS.Loadout).read(profile.Data,require(Rep.Modules.ItemData))
+    end
     Props:sync(player,p,snapshot.active)
     snapshot.sailing = Bridge.busy(player)
     local root = character(player)

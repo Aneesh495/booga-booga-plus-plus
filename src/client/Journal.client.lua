@@ -106,6 +106,10 @@ local function render()
     if notice~="" then row(notice,58) end
     if not state.active then
         row("Place a Classic Campfire with two Logs. Stand near your own fire to depart.",90)
+        if state.classic then
+            row("Classic level "..state.classic.level.."  •  "..state.classic.logs.." Logs",48)
+            row(state.classic.canCamp and "Campfire ready" or "Gather two Logs for a Campfire",52)
+        end
         row("Embark",48,function() send("Classic/fire","embark") end)
     elseif state.sailing then
         row("Sailing to "..state.place,60)
