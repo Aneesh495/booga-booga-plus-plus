@@ -115,6 +115,10 @@ local function render()
         row("Sailing to "..state.place,60)
     else
         row(state.region.."  •  "..state.weather.."  •  "..state.coins.." coins",50)
+        if state.hazard then
+            local status=if state.hazard.active then "Active" else "Clear"
+            row(state.hazard.name.."  •  "..status.."  •  "..state.hazard.radius.." studs",48)
+        end
         row(state.objective,50)
         if not state.cave and not state.site then
             row("Return to Classic",48,function() send("Classic/return","return") end)

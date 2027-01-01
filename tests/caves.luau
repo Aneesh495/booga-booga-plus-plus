@@ -15,7 +15,13 @@ for id,cave in Chart.caves do
         assert(receipt.code==code,receipt.code)
     end
     go("mouth","enter",nil,"OK")
-    assert(Caves.exposure(world.players["1"],1)==5)
+    local warning=Caves.hazard(world.players["1"],0)
+    assert(warning.active and warning.name==cave.hazard)
+    assert(Caves.exposure(world.players["1"],1,0)==warning.damage)
+    assert(Caves.exposure(world.players["1"],warning.radius+1,0)==0)
+    if cave.hazard~="Thorns" then
+        assert(Caves.exposure(world.players["1"],1,warning.untilChange)==0)
+    end
     go("exit","rope","hazard","OK")
     go("hazard","rope","deep","CLEAR_HAZARD")
     go("deep","mine",nil,"CLEAR_HAZARD")

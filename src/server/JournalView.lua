@@ -5,6 +5,7 @@ end
 local Chart = require(if script then game.ReplicatedStorage.Chart else "../shared/Chart")
 local Recipes = require(if script then game.ReplicatedStorage.Recipes else "../shared/Recipes")
 local Keeper = module("Keeper")
+local Caves = module("Caves")
 local Wildlife = module("Wildlife")
 local Market = module("Market")
 local Sailing = module("Sailing")
@@ -135,6 +136,7 @@ function View.snapshot(world,id,now)
         end
     end
     return {place=p.island,region=island.region,weather=Survival.weather(p.island,now),
+        hazard=Caves.hazard(p,now),
         cave=p.cave,objective=objective,items=cost(p.bag),tools=table.concat(sorted(p.tools),", "),
         coins=p.coins,seq=p.sequence,chart=chart,story=island.story,party=p.party,companion=p.companion}
 end

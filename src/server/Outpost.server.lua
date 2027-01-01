@@ -183,7 +183,7 @@ task.spawn(function()
                     local damage = Survival.exposure(p,now)
                     if p.cave then
                         local hazard = anchors[p.island.."/hazard"]
-                        damage = Caves.exposure(p,(hazard.Position-root.Position).Magnitude)
+                        damage = Caves.exposure(p,(hazard.Position-root.Position).Magnitude,now)
                     end
                     if damage>0 then human:TakeDamage(damage) end
                 end
