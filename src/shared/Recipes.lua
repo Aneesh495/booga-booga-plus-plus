@@ -8,6 +8,7 @@ local Recipes = {
     Anchor = {cost={Chain=1,Steel=1}, tool=true},
     Dhow = {cost={Timber=3,Pitch=1,Steel=1}, vessel=true, tool=true},
     Ingot = {cost={Gold=2,Obsidian=1}, output={Ingot=1}},
+    Oilskin = {cost={Pitch=1,Flax=1}, tool=true},
     Coat = {cost={Fur=2, Reed=1}, tool=true},
     Cutter = {cost={Timber=2, Pitch=1, Wire=1}, vessel=true, tool=true},
     Brace = {cost={Bronze=1, Flax=1}, tool=true},

@@ -1,6 +1,7 @@
 local Chart = require(if script then game.ReplicatedStorage.Chart else "../shared/Chart")
 local Inventory = require(if script then script.Parent.Inventory else "./Inventory")
 local Harvest = {}
+local Survival = require(if script then script.Parent.Survival else "./Survival")
 local yields = {
     marsh = "Reed", forest = "Resin", reef = "Kelp", tundra = "Fur",
     volcanic = "Ash", desert = "Spice", highland = "Flax", mangrove = "Bark",
@@ -13,6 +14,7 @@ end
 
 function Harvest.take(world, player, site, now)
     local island = Chart.islands[site.island]
+    if Survival.stormBlocks(player,site,now) then return "STORM" end
     local available = world.depleted[site.id] or 0
     if available > now then return "RENEWING", available-now end
     local item, count

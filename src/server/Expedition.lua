@@ -55,6 +55,10 @@ local Wildlife = module("Wildlife")
 handlers.feed = Wildlife.feed
 handlers.tame = Wildlife.tame
 
+local Survival = module("Survival")
+handlers.camp = Survival.camp
+handlers.rest = Survival.rest
+
 function Expedition.apply(world,id,req,context)
     return Tx.run(world,id,req,function(draft,actor,request)
         local player = draft.players[actor]
